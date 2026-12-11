@@ -1,0 +1,179 @@
+[
+  {
+    "id": "signin-001",
+    "createdDateTime": "2026-03-10T14:01:00Z",
+    "userPrincipalName": "alex.nguyen@contoso.lab",
+    "userDisplayName": "Alex Nguyen",
+    "ipAddress": "203.0.113.10",
+    "clientAppUsed": "Browser",
+    "resourceDisplayName": "Office 365",
+    "status": { "errorCode": 0, "failureReason": null },
+    "result": "success"
+  },
+  {
+    "id": "signin-002",
+    "createdDateTime": "2026-03-10T15:00:01Z",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "ipAddress": "198.51.100.44",
+    "clientAppUsed": "Mobile Apps and Desktop clients",
+    "resourceDisplayName": "Microsoft Graph",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-003",
+    "createdDateTime": "2026-03-10T15:00:20Z",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "ipAddress": "198.51.100.44",
+    "clientAppUsed": "Mobile Apps and Desktop clients",
+    "resourceDisplayName": "Microsoft Graph",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-004",
+    "createdDateTime": "2026-03-10T15:00:40Z",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "ipAddress": "198.51.100.44",
+    "clientAppUsed": "Mobile Apps and Desktop clients",
+    "resourceDisplayName": "Microsoft Graph",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-005",
+    "createdDateTime": "2026-03-10T15:01:05Z",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "ipAddress": "198.51.100.44",
+    "clientAppUsed": "Mobile Apps and Desktop clients",
+    "resourceDisplayName": "Microsoft Graph",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-006",
+    "createdDateTime": "2026-03-10T15:01:30Z",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "ipAddress": "198.51.100.44",
+    "clientAppUsed": "Mobile Apps and Desktop clients",
+    "resourceDisplayName": "Microsoft Graph",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-007",
+    "createdDateTime": "2026-03-10T15:02:10Z",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "ipAddress": "198.51.100.44",
+    "clientAppUsed": "Mobile Apps and Desktop clients",
+    "resourceDisplayName": "Microsoft Graph",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-008",
+    "createdDateTime": "2026-03-10T15:08:00Z",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "ipAddress": "203.0.113.90",
+    "clientAppUsed": "Browser",
+    "resourceDisplayName": "Office 365",
+    "status": { "errorCode": 0, "failureReason": null },
+    "result": "success"
+  },
+  {
+    "id": "signin-009",
+    "createdDateTime": "2026-03-10T16:10:00Z",
+    "userPrincipalName": "samir.patel@contoso.lab",
+    "userDisplayName": "Samir Patel",
+    "ipAddress": "192.0.2.15",
+    "clientAppUsed": "Other clients",
+    "resourceDisplayName": "Azure Portal",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-010",
+    "createdDateTime": "2026-03-10T16:10:30Z",
+    "userPrincipalName": "samir.patel@contoso.lab",
+    "userDisplayName": "Samir Patel",
+    "ipAddress": "192.0.2.15",
+    "clientAppUsed": "Other clients",
+    "resourceDisplayName": "Azure Portal",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-011",
+    "createdDateTime": "2026-03-10T16:11:00Z",
+    "userPrincipalName": "samir.patel@contoso.lab",
+    "userDisplayName": "Samir Patel",
+    "ipAddress": "192.0.2.15",
+    "clientAppUsed": "Other clients",
+    "resourceDisplayName": "Azure Portal",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-012",
+    "createdDateTime": "2026-03-10T16:11:20Z",
+    "userPrincipalName": "samir.patel@contoso.lab",
+    "userDisplayName": "Samir Patel",
+    "ipAddress": "192.0.2.15",
+    "clientAppUsed": "Other clients",
+    "resourceDisplayName": "Azure Portal",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-013",
+    "createdDateTime": "2026-03-10T16:11:45Z",
+    "userPrincipalName": "samir.patel@contoso.lab",
+    "userDisplayName": "Samir Patel",
+    "ipAddress": "192.0.2.15",
+    "clientAppUsed": "Other clients",
+    "resourceDisplayName": "Azure Portal",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-014",
+    "createdDateTime": "2026-03-10T16:12:10Z",
+    "userPrincipalName": "samir.patel@contoso.lab",
+    "userDisplayName": "Samir Patel",
+    "ipAddress": "192.0.2.15",
+    "clientAppUsed": "Other clients",
+    "resourceDisplayName": "Azure Portal",
+    "status": { "errorCode": 50126, "failureReason": "Invalid username or password" },
+    "result": "failure"
+  },
+  {
+    "id": "signin-015",
+    "createdDateTime": "2026-03-10T17:00:00Z",
+    "userPrincipalName": "alex.nguyen@contoso.lab",
+    "userDisplayName": "Alex Nguyen",
+    "ipAddress": "203.0.113.10",
+    "clientAppUsed": "Browser",
+    "resourceDisplayName": "Office 365",
+    "status": { "errorCode": 0, "failureReason": null },
+    "result": "success"
+  },
+  {
+    "id": "signin-016",
+    "createdDateTime": "2026-03-10T18:20:00Z",
+    "userPrincipalName": "riley.chen@contoso.lab",
+    "userDisplayName": "Riley Chen",
+    "ipAddress": "203.0.113.55",
+    "clientAppUsed": "Exchange ActiveSync",
+    "resourceDisplayName": "Exchange Online",
+    "status": { "errorCode": 0, "failureReason": null },
+    "result": "success",
+    "notes": "Legacy-style client example for documentation only"
+  }
+]

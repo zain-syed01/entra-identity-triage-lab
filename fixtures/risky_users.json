@@ -1,0 +1,57 @@
+[
+  {
+    "id": "risk-user-001",
+    "userPrincipalName": "jordan.lee@contoso.lab",
+    "userDisplayName": "Jordan Lee",
+    "riskLevel": "high",
+    "riskState": "atRisk",
+    "riskDetail": "userPassedMFADrivenByRiskBasedPolicy",
+    "riskLastUpdatedDateTime": "2026-03-10T15:10:00Z",
+    "isDeleted": false,
+    "isProcessing": false
+  },
+  {
+    "id": "risk-user-002",
+    "userPrincipalName": "samir.patel@contoso.lab",
+    "userDisplayName": "Samir Patel",
+    "riskLevel": "medium",
+    "riskState": "atRisk",
+    "riskDetail": "suspiciousSignIns",
+    "riskLastUpdatedDateTime": "2026-03-10T16:15:00Z",
+    "isDeleted": false,
+    "isProcessing": false
+  },
+  {
+    "id": "risk-user-003",
+    "userPrincipalName": "alex.nguyen@contoso.lab",
+    "userDisplayName": "Alex Nguyen",
+    "riskLevel": "low",
+    "riskState": "atRisk",
+    "riskDetail": "none",
+    "riskLastUpdatedDateTime": "2026-03-09T12:00:00Z",
+    "isDeleted": false,
+    "isProcessing": false
+  },
+  {
+    "id": "risk-user-004",
+    "userPrincipalName": "riley.chen@contoso.lab",
+    "userDisplayName": "Riley Chen",
+    "riskLevel": "none",
+    "riskState": "none",
+    "riskDetail": "none",
+    "riskLastUpdatedDateTime": "2026-03-08T09:00:00Z",
+    "isDeleted": false,
+    "isProcessing": false
+  },
+  {
+    "id": "risk-user-005",
+    "userPrincipalName": "casey.brooks@contoso.lab",
+    "userDisplayName": "Casey Brooks",
+    "riskLevel": "high",
+    "riskState": "confirmedCompromised",
+    "riskDetail": "adminConfirmedUserCompromised",
+    "riskLastUpdatedDateTime": "2026-03-10T11:00:00Z",
+    "isDeleted": false,
+    "isProcessing": false
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "audit-001",
+    "activityDateTime": "2026-03-10T14:30:00Z",
+    "activityDisplayName": "Reset password",
+    "category": "UserManagement",
+    "result": "success",
+    "initiatedBy": {
+      "user": {
+        "userPrincipalName": "admin@contoso.lab",
+        "displayName": "Tenant Admin"
+      }
+    },
+    "targetResources": [
+      {
+        "userPrincipalName": "jordan.lee@contoso.lab",
+        "displayName": "Jordan Lee"
+      }
+    ]
+  },
+  {
+    "id": "audit-002",
+    "activityDateTime": "2026-03-10T15:20:00Z",
+    "activityDisplayName": "Add member to role",
+    "category": "RoleManagement",
+    "result": "success",
+    "initiatedBy": {
+      "user": {
+        "userPrincipalName": "admin@contoso.lab",
+        "displayName": "Tenant Admin"
+      }
+    },
+    "targetResources": [
+      {
+        "displayName": "Directory Readers",
+        "type": "Role"
+      }
+    ]
+  },
+  {
+    "id": "audit-003",
+    "activityDateTime": "2026-03-10T16:00:00Z",
+    "activityDisplayName": "Consent to application",
+    "category": "ApplicationManagement",
+    "result": "success",
+    "initiatedBy": {
+      "user": {
+        "userPrincipalName": "samir.patel@contoso.lab",
+        "displayName": "Samir Patel"
+      }
+    },
+    "targetResources": [
+      {
+        "displayName": "Contoso Triage Lab",
+        "type": "Application"
+      }
+    ]
+  }
+]
