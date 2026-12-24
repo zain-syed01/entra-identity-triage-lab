@@ -108,7 +108,6 @@ The sample users and IPs in the report screenshot come from fixtures. That happe
 - Graph sign-in logs usually need Entra ID P1 or higher
 - Full risky-user details need Entra ID Protection / P2
 - If a Graph call returns 401/403, the CLI falls back to fixtures for that source and says so in the report
-- This lab is read-only: next steps are written for a human analyst
 - Sentinel / KQL hunting is not included
 
 ## Repo layout
