@@ -1,6 +1,6 @@
 # Azure / Entra setup runbook
 
-Follow these steps in order. Screenshot checkpoints are marked **(SCREENSHOT)**.
+Follow these steps in order. Screenshot checkpoints are marked **(SCREENSHOT)**. For a public README, skip subscription and `az account show` screenshots. Redact GUIDs, emails, and secrets. Never screenshot `.env` or the client secret.
 
 ## 0. Prerequisites on your machine
 
@@ -15,7 +15,7 @@ Follow these steps in order. Screenshot checkpoints are marked **(SCREENSHOT)**.
 2. Search for **Subscriptions**
 3. Confirm your Azure for Students subscription is active
 
-**(SCREENSHOT: subscription overview showing the student subscription / remaining credit)**
+Subscription screenshots are optional and should stay off a public README.
 
 ## 2. Sign in with Azure CLI
 
@@ -24,7 +24,7 @@ az login
 az account show
 ```
 
-**(SCREENSHOT: terminal output of `az account show`)**
+Do not publish an `az account show` screenshot; it includes subscription and tenant IDs.
 
 If you have multiple subscriptions:
 

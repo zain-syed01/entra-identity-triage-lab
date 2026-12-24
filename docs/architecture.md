@@ -25,8 +25,8 @@ Entra sign-in / audit / risk signals (Graph)
         +--> iam_summary.py (least-privilege posture section)
 ```
 
-## Why this is different from an on-prem SIEM lab
+## Why this is a cloud identity lab
 
-- No VMs, agents, or Sysmon.
-- Focus is cloud identity APIs and least-privilege automation identity.
-- Output is analyst-style triage reports, not SIEM dashboards.
+- No VMs, agents, or endpoint collectors.
+- Focus is Entra ID, Microsoft Graph, and a least-privilege automation identity.
+- Output is an analyst-style triage report, not a SIEM dashboard.

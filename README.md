@@ -1,112 +1,130 @@
 # Entra Identity Triage Lab
 
-Python + Terraform portfolio lab for **Microsoft Entra ID** identity triage and light IAM.
+A small cloud identity lab: stand up a least-privilege Entra app with Terraform, pull Microsoft Graph identity signals with Python, and turn them into an analyst-style triage report.
 
-It authenticates as a least-privilege app registration, pulls identity signals from Microsoft Graph (or local fixtures), runs detection-as-code rules, and writes an analyst-style incident summary.
+This is **not** a second SIEM homelab. Detection happens in tested Python rules against Graph-shaped data. Microsoft Sentinel is out of scope on purpose.
 
-This is intentionally **not** a second SIEM homelab. There is no Microsoft Sentinel dependency in the MVP.
+## Why this exists
 
-## What it does
+On-prem AD detection is one half of identity security. Most orgs also live in **Entra ID**. This lab shows the cloud side:
 
-- Provisions an Entra app registration / service principal with Terraform and Reader RBAC on a lab resource group
-- Queries Graph for sign-ins, directory audits, and risky users (with graceful fallback when licenses block an API)
-- Runs three unit-tested detection rules and writes JSON + Markdown triage reports
-- Documents least-privilege permissions and false-positive tuning notes
+- an automation identity with only the rights it needs
+- Graph queries for sign-in / audit / risk signals
+- detection-as-code with fixtures and pytest
+- a short incident summary: who, what, when, evidence, next steps
 
-## Architecture
+## How it works
 
 ```text
 Terraform
-  └─ Entra app + SP + Graph perms + RG Reader
-           |
-           v
-Python CLI (--fixtures | --dry-run | --live)
-  └─ Graph client (or fixtures/)
-           |
-           v
-Detection rules --> triage report (output/)
-                 └─ IAM posture section
+  resource group + Entra app + Graph permissions + Reader RBAC
+                |
+                v
+Python CLI  --fixtures | --dry-run
+  Graph client  (or local fixtures if a license blocks an API)
+                |
+                v
+Detection rules  -->  output/incident_summary.md + .json
+                      (includes an IAM posture section)
 ```
 
 More detail: [docs/architecture.md](docs/architecture.md)
 
-## Quick start (offline)
+## What you can run in 2 minutes (no Azure)
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
+
+# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
-# macOS/Linux:
+
+# macOS / Linux
 # source .venv/bin/activate
 
-pip install -r requirements.txt
-pytest
+python -m pip install -r requirements.txt
+python -m pytest
 python -m src.main --fixtures
 ```
 
-Reports are written to `output/incident_summary.md` and `output/incident_summary.json`.
+Reports land in `output/`. Fixtures use fake lab users such as `jordan.lee@contoso.lab` and documentation IP ranges, so the offline demo is safe to screenshot.
 
-## Live Azure setup
+## Live Azure path
 
-Follow the step-by-step runbook: [docs/azure-setup.md](docs/azure-setup.md)
+Full click-by-click steps: [docs/azure-setup.md](docs/azure-setup.md)
 
-High level:
+1. Sign in with Azure CLI: `az login`
+2. Put your **subscription ID** (not tenant ID) in `terraform/terraform.tfvars`
+3. `terraform init` / `plan` / `apply` in `terraform/`
+4. In Entra, grant admin consent on the app’s Graph permissions
+5. Confirm the app has **Reader** on the lab resource group
+6. Copy Terraform outputs into `.env` (never commit this file)
+7. `python -m src.main --dry-run`
 
-1. `az login`
-2. `cd terraform && terraform init && terraform apply`
-3. Grant admin consent on the app’s Graph permissions
-4. Copy outputs into `.env`
-5. `python -m src.main --dry-run`
+`--dry-run` authenticates and **reads** Graph only. It does not disable accounts or reset passwords.
 
 ## Detection rules
 
-| Rule | Idea | MITRE |
+| Rule | What it looks for | ATT&CK |
 |---|---|---|
-| `brute_force_failed_signins` | Many failed sign-ins for one user in a short window | T1110 |
-| `failed_then_success` | Failures followed by a success, especially from a new IP | T1110, T1078 |
-| `risky_user_threshold` | Risky user at medium/high severity | T1078 |
+| `brute_force_failed_signins` | Several failed sign-ins for one user in a short window | T1110 |
+| `failed_then_success` | Failures, then a success, especially from a new IP | T1110, T1078 |
+| `risky_user_threshold` | Entra risky user at medium or high | T1078 |
 
-Tuning notes: [docs/false-positives.md](docs/false-positives.md)
+False-positive notes: [docs/false-positives.md](docs/false-positives.md)
 
-## Permissions (least privilege)
+## Least privilege
 
-See [docs/permissions.md](docs/permissions.md).
+Details: [docs/permissions.md](docs/permissions.md)
 
-Required Graph application permissions:
+Graph application permissions requested:
 
-- `AuditLog.Read.All`
-- `Directory.Read.All`
-- `IdentityRiskyUser.Read.All` (optional at runtime if P2 unavailable)
+- `AuditLog.Read.All` — sign-in and directory audit logs
+- `Directory.Read.All` — basic directory context
+- `IdentityRiskyUser.Read.All` — optional at runtime if Identity Protection / P2 is missing
 
 Azure RBAC:
 
-- `Reader` on the lab resource group only
+- **Reader** on the lab resource group only
 
-## Limitations (honest)
-
-- Sign-in logs via Graph usually need Entra ID P1+
-- Full risky-user details need Entra ID Protection / P2
-- On free/student tenants, some Graph calls may return 403; the CLI falls back to fixtures for that source and records why
-- This MVP is read-only (no account disable / password reset automation)
-- Microsoft Sentinel is out of scope here on purpose (avoid overlapping an on-prem SIEM lab)
-
-## Project layout
-
-```text
-src/                Python CLI, Graph client, detections, triage
-fixtures/           Offline Graph-shaped sample data
-tests/              pytest coverage for rules + triage
-terraform/          App registration + RG + Reader RBAC
-docs/               Setup runbook, permissions, architecture
-.github/workflows/  CI for pytest + terraform validate
-```
-
-## Resume bullets (after you run the live path)
-
-- Provisioned an Entra automation identity with Terraform (app registration + least-privilege Graph/Azure RBAC) for a cloud identity triage lab.
-- Built a Python tool that queries Microsoft Graph sign-in/identity signals, runs unit-tested detection rules, and writes analyst-ready incident summaries (works offline via fixtures).
-- Documented IAM permission rationale and dry-run-safe defaults for a security-engineering portfolio demo.
+Not granted: Global Administrator, subscription Contributor, or write permissions on users/apps.
 
 ## Screenshots
 
-Add portal / CLI screenshots under [docs/screenshots/](docs/screenshots/) as you complete the Azure runbook.
+These are from a live student-tenant run. GUIDs on the IAM page are redacted. Report data uses fixture users and TEST-NET IPs.
+
+### Graph permissions after admin consent
+
+![App registration API permissions with admin consent granted](docs/screenshots/01-api-permissions.png)
+
+### Resource group IAM: automation identity is Reader only
+
+![Resource group role assignments showing Reader on the lab service principal](docs/screenshots/02-rg-iam-reader.png)
+
+### Dry-run triage report
+
+![Terminal output of the Graph dry-run writing an incident summary](docs/screenshots/03-dry-run-report.png)
+
+## Honest limitations
+
+- Graph sign-in logs usually need Entra ID P1 or higher
+- Full risky-user details need Entra ID Protection / P2
+- If a Graph call returns 401/403, the CLI falls back to fixtures for that source and says so in the report
+- This MVP is read-only: recommended next steps are written for a human, not auto-remediated
+- Sentinel / KQL hunting is not part of this repo
+
+## Repo layout
+
+```text
+src/                 CLI, Graph client, detection rules, triage
+fixtures/            Offline Graph-shaped sample data
+tests/               pytest for rules and reports
+terraform/           App registration, resource group, Reader RBAC
+docs/                Setup, permissions, architecture, screenshots
+.github/workflows/   CI: pytest + terraform validate
+```
+
+## Resume bullets
+
+- Provisioned an Entra automation identity with Terraform (app registration, least-privilege Graph permissions, Reader RBAC) for a cloud identity triage lab.
+- Built a Python tool that queries Microsoft Graph identity signals, runs unit-tested detection rules, and writes analyst-ready incident summaries, with an offline fixture path for demos.
+- Documented permission rationale, dry-run defaults, and detection false positives so the lab can be reviewed without live Azure access.
