@@ -36,7 +36,7 @@ az account set --subscription "<your-student-subscription-name-or-id>"
 ## 3. Create a Python venv and install deps (can do anytime)
 
 ```bash
-cd entra-sentinel-automation
+cd entra-identity-triage-lab
 python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
