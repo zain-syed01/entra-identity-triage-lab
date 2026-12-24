@@ -90,6 +90,8 @@ terraform output -raw client_secret
 4. Click **Grant admin consent for your tenant**
 5. Confirm `AuditLog.Read.All`, `Directory.Read.All`, and `IdentityRiskyUser.Read.All` show granted
 
+If consent fails with `Claim is invalid` and a permission GUID, remove that permission in the portal, re-add `IdentityRiskyUser.Read.All` from Microsoft Graph application permissions, then grant consent again. A future Terraform apply after the ID fix should not recreate the bad permission.
+
 **(SCREENSHOT: API permissions page with green granted checkmarks)**
 
 ## 6. Confirm resource group IAM

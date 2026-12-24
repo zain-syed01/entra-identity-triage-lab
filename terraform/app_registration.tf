@@ -25,7 +25,7 @@ resource "azuread_application" "triage" {
 
     resource_access {
       # IdentityRiskyUser.Read.All (optional at runtime if P2 unavailable)
-      id   = "dc5007c9-1dc8-4e9d-8e50-b4d2610e8297"
+      id   = "dc5007c0-2d7d-4c42-879c-2dab87571379"
       type = "Role"
     }
   }
